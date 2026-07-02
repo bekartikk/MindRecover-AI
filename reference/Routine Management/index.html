@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An adaptive personal development platform for life-state assessment, skill discovery, routine planning, and growth roadmaps.">
+  <title>Northstar Routine Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient--left" aria-hidden="true"></div>
+  <div class="ambient ambient--right" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__content">
+      <div class="hero__copy">
+        <p class="eyebrow">Adaptive Personal Development Platform</p>
+        <h1>Routine planning that adapts to real life, not just ideal days.</h1>
+        <p class="hero__lede">
+          Northstar turns mood, interests, time, and budget into a balanced system for self-discovery,
+          daily structure, and long-term growth.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#planner">Build My Plan</a>
+          <button class="button button--ghost" id="load-demo-hero" type="button">Load Demo Plan</button>
+        </div>
+        <div class="hero__metrics">
+          <article class="hero-metric">
+            <span class="hero-metric__label">Life state</span>
+            <strong class="hero-metric__value" id="hero-state">Structured Rebuild</strong>
+          </article>
+          <article class="hero-metric">
+            <span class="hero-metric__label">Primary track</span>
+            <strong class="hero-metric__value" id="hero-track">Creative Growth</strong>
+          </article>
+          <article class="hero-metric">
+            <span class="hero-metric__label">Top skill</span>
+            <strong class="hero-metric__value" id="hero-skill">Visual Storytelling</strong>
+          </article>
+        </div>
+      </div>
+
+      <aside class="panel hero-panel">
+        <div class="hero-panel__header">
+          <div>
+            <p class="eyebrow">Closed-loop workflow</p>
+            <h2>From profile to progress</h2>
+          </div>
+          <span class="pill" id="generated-at">Ready now</span>
+        </div>
+        <ol class="workflow-list">
+          <li>Collect routine, emotional state, interests, skills, and constraints.</li>
+          <li>Assess life state and surface hidden strengths.</li>
+          <li>Generate an adaptive daily routine and growth roadmap.</li>
+          <li>Check time and budget feasibility before recommending actions.</li>
+          <li>Refine everything through feedback and progress updates.</li>
+        </ol>
+        <p class="hero-panel__note" id="hero-note">
+          Start with the planner to generate a personal operating system that stays realistic.
+        </p>
+      </aside>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel panel--form" id="planner">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Input layer</p>
+          <h2>Build your personal operating system</h2>
+          <p class="panel__subcopy">
+            Everything stays in your browser. Fill this out once, then keep refining the plan as your life changes.
+          </p>
+        </div>
+        <div class="panel__actions">
+          <button class="button button--secondary" id="load-demo-form" type="button">Demo Data</button>
+          <button class="button button--ghost" id="export-plan" type="button">Export JSON</button>
+        </div>
+      </div>
+
+      <form class="planner-form" id="planner-form">
+        <fieldset class="input-group">
+          <legend>Identity and direction</legend>
+          <div class="form-grid">
+            <label class="field">
+              <span>Name</span>
+              <input id="name" name="name" type="text" placeholder="What should we call you?">
+            </label>
+
+            <label class="field">
+              <span>Primary goal</span>
+              <select id="goal" name="goal">
+                <option value="clarity">Find direction</option>
+                <option value="productivity">Build a stable routine</option>
+                <option value="career">Grow professionally</option>
+                <option value="learning">Learn faster</option>
+                <option value="wellbeing">Improve wellbeing</option>
+                <option value="sidehustle">Turn passion into income</option>
+              </select>
+            </label>
+
+            <label class="field field--wide">
+              <span>Interests and curiosities</span>
+              <input id="interests" name="interests" type="text" placeholder="design, coding, writing, fitness, business">
+            </label>
+
+            <label class="field field--wide">
+              <span>Existing skills</span>
+              <input id="current-skills" name="currentSkills" type="text" placeholder="communication, Python basics, presentation">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="input-group">
+          <legend>Time, energy, and emotional state</legend>
+          <div class="form-grid">
+            <label class="field">
+              <span>Wake time</span>
+              <input id="wake-time" name="wakeTime" type="time">
+            </label>
+
+            <label class="field">
+              <span>Sleep time</span>
+              <input id="sleep-time" name="sleepTime" type="time">
+            </label>
+
+            <label class="field">
+              <span>Flexible hours per day</span>
+              <input id="available-hours" name="availableHours" type="number" min="1" max="12" step="1">
+            </label>
+
+            <label class="field">
+              <span>Routine style</span>
+              <select id="routine-style" name="routineStyle">
+                <option value="morning">Morning-first</option>
+                <option value="steady">Steady through the day</option>
+                <option value="night">Night momentum</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Current emotional state</span>
+              <select id="emotional-state" name="emotionalState">
+                <option value="curious">Curious but unsure</option>
+                <option value="steady">Steady</option>
+                <option value="overwhelmed">Overwhelmed</option>
+                <option value="burned">Burned out</option>
+                <option value="ambitious">Ambitious</option>
+                <option value="isolated">Isolated</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Budget comfort</span>
+              <select id="budget" name="budget">
+                <option value="lean">Lean budget</option>
+                <option value="balanced">Balanced budget</option>
+                <option value="expansive">Can invest more</option>
+              </select>
+            </label>
+
+            <label class="field field--wide">
+              <span>Motivation <strong id="motivation-output">6</strong>/10</span>
+              <input id="motivation" name="motivation" type="range" min="1" max="10" step="1" value="6">
+            </label>
+
+            <label class="field field--wide">
+              <span>Stress load <strong id="stress-output">5</strong>/10</span>
+              <input id="stress" name="stress" type="range" min="1" max="10" step="1" value="5">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="input-group">
+          <legend>Responsibilities and constraints</legend>
+          <div class="field">
+            <span>Choose your main recurring responsibilities</span>
+            <div class="chip-grid">
+              <label class="chip-option"><input type="checkbox" name="responsibilities" value="Study"><span>Study</span></label>
+              <label class="chip-option"><input type="checkbox" name="responsibilities" value="Work"><span>Work</span></label>
+              <label class="chip-option"><input type="checkbox" name="responsibilities" value="Family"><span>Family</span></label>
+              <label class="chip-option"><input type="checkbox" name="responsibilities" value="Health"><span>Health</span></label>
+              <label class="chip-option"><input type="checkbox" name="responsibilities" value="Household"><span>Household</span></label>
+              <label class="chip-option"><input type="checkbox" name="responsibilities" value="Community"><span>Community</span></label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label class="field field--wide">
+              <span>Lifestyle or physical constraints</span>
+              <textarea id="constraints" name="constraints" rows="4" placeholder="Low energy after classes, need low-cost options, commute fatigue, limited quiet time..."></textarea>
+            </label>
+
+            <label class="field field--wide">
+              <span>What kind of outcome would feel meaningful in the next 30 days?</span>
+              <textarea id="thirty-day-win" name="thirtyDayWin" rows="4" placeholder="Ship a small portfolio piece, feel less scattered, stick to a calm routine, test a side project..."></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="planner-form__footer">
+          <button class="button button--primary button--large" type="submit">Generate My Adaptive Plan</button>
+          <button class="button button--ghost" id="reset-app" type="button">Start Fresh</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results">
+      <article class="panel panel--summary">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Life-state assessment</p>
+            <h2 id="overview-title">Your dashboard will appear here</h2>
+          </div>
+          <span class="pill pill--accent" id="overview-intensity">Balanced</span>
+        </div>
+        <p class="overview-copy" id="overview-copy">
+          Generate a plan to see your current life-state, adaptive guidance tone, and a practical direction for the next few weeks.
+        </p>
+        <div class="metric-grid" id="metric-grid"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Skill discovery</p>
+            <h2>Skill constellation</h2>
+          </div>
+        </div>
+        <p class="panel__subcopy" id="skill-copy">
+          Hidden strengths and high-leverage abilities will appear here after profiling.
+        </p>
+        <div class="skill-clusters" id="skill-clusters"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Feasibility engine</p>
+            <h2>Reality check</h2>
+          </div>
+        </div>
+        <div class="gauge-list" id="gauge-list"></div>
+      </article>
+
+      <article class="panel panel--wide">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Adaptive routine planning</p>
+            <h2>Daily flow</h2>
+          </div>
+        </div>
+        <div class="timeline" id="routine-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Growth roadmap</p>
+            <h2>30-day progression</h2>
+          </div>
+        </div>
+        <div class="roadmap-list" id="roadmap-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Recommendation delivery</p>
+            <h2>Next best moves</h2>
+          </div>
+        </div>
+        <div class="recommendation-grid" id="recommendation-list"></div>
+      </article>
+
+      <article class="panel panel--feedback">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Feedback and continuous improvement</p>
+            <h2>Refine the system as life changes</h2>
+          </div>
+          <span class="pill">Saved in browser</span>
+        </div>
+
+        <div class="feedback-insight" id="feedback-summary"></div>
+
+        <form class="feedback-form" id="feedback-form">
+          <label class="field">
+            <span>Plan completion <strong id="completion-output">70</strong>%</span>
+            <input id="completion" name="completion" type="range" min="0" max="100" step="5" value="70">
+          </label>
+
+          <label class="field">
+            <span>Mood shift</span>
+            <select id="mood-shift" name="moodShift">
+              <option value="1">Feeling better</option>
+              <option value="0">About the same</option>
+              <option value="-1">Feeling worse</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Pressure signal</span>
+            <select id="pressure-signal" name="pressureSignal">
+              <option value="-1">Pressure is easing</option>
+              <option value="0">No major change</option>
+              <option value="1">Pressure is rising</option>
+            </select>
+          </label>
+
+          <label class="field field--wide">
+            <span>What changed or got in the way?</span>
+            <textarea id="check-in-note" name="checkInNote" rows="3" placeholder="Exams started, low energy after commute, money feels tight, less quiet time at home..."></textarea>
+          </label>
+
+          <button class="button button--secondary button--large" type="submit">Refine Plan</button>
+        </form>
+
+        <div class="history-block">
+          <div class="history-block__header">
+            <h3>Check-in history</h3>
+            <p>Each refinement updates the plan and keeps a lightweight progress log.</p>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1065 @@
+{
+  "project": {
+    "name": "MindRecover AI",
+    "tagline": "AI-powered recovery and mental wellness web application",
+    "status": "active-development",
+    "sourceOfTruth": "This file is auto-updated by scripts/update-brain.mjs"
+  },
+  "overview": {
+    "whatItDoes": [
+      "Supports addiction recovery, anxiety, depression, panic, burnout, stress, loneliness, and harmful routines",
+      "Provides onboarding, AI intake, adaptive recovery planning, analytics, AI chat, privacy controls, and emergency support",
+      "Uses Next.js App Router, TypeScript, Tailwind, Framer Motion, Firebase, and OpenAI scaffolding"
+    ],
+    "currentCapabilities": [
+      "Authentication pages and secure account flows",
+      "Animated onboarding and adaptive intake experience",
+      "Global AI recovery coach chat interface",
+      "Dashboard analytics, charts, and streak tracking",
+      "AI API routes for plan generation, chat, and plan adaptation",
+      "Emergency support and crisis escalation UX",
+      "Voice input scaffolding for intake and chat",
+      "PWA service worker and installable app foundation"
+    ],
+    "deploymentTargets": [
+      "Vercel",
+      "Firebase Hosting",
+      "Firebase Authentication",
+      "Firestore",
+      "Firebase Storage",
+      "Firebase Functions"
+    ]
+  },
+  "architecture": {
+    "routes": [
+      "/",
+      "/about",
+      "/analytics",
+      "/brain",
+      "/chat",
+      "/contact",
+      "/dashboard",
+      "/emergency",
+      "/forgot-password",
+      "/login",
+      "/notifications",
+      "/onboarding",
+      "/plan",
+      "/privacy",
+      "/settings",
+      "/settings/data",
+      "/signup",
+      "components/recovery-dashboard/app"
+    ],
+    "apiRoutes": [
+      "/api/ai/adapt-plan",
+      "/api/ai/chat",
+      "/api/ai/generate-plan",
+      "/api/brain"
+    ],
+    "collections": [
+      "users",
+      "recovery_plans",
+      "behavior_logs",
+      "progress_tracking",
+      "ai_analysis",
+      "mood_tracking",
+      "notifications",
+      "routines",
+      "chat_history"
+    ],
+    "envVars": [
+      "NEXT_PUBLIC_FIREBASE_API_KEY",
+      "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN",
+      "NEXT_PUBLIC_FIREBASE_PROJECT_ID",
+      "NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET",
+      "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID",
+      "NEXT_PUBLIC_FIREBASE_APP_ID",
+      "FIREBASE_PROJECT_ID",
+      "FIREBASE_CLIENT_EMAIL",
+      "FIREBASE_PRIVATE_KEY",
+      "OPENAI_API_KEY",
+      "OPENAI_MODEL"
+    ]
+  },
+  "history": [
+    {
+      "timestamp": "2026-06-10T12:58:59.272Z",
+      "summary": "Detected 93 change(s): updated app/api/ai/chat/route.ts, updated components/app/app-shell.tsx, updated components/chat/chat-view.tsx, added components/recovery-dashboard/.gitignore, added components/recovery-dashboard/app/globals.css, added components/recovery-dashboard/app/layout.tsx, added components/recovery-dashboard/app/page.tsx, added components/recovery-dashboard/components/metric-cards.tsx",
+      "changes": [
+        {
+          "file": "app/api/ai/chat/route.ts",
+          "type": "updated"
+        },
+        {
+          "file": "components/app/app-shell.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/chat/chat-view.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/recovery-dashboard/.gitignore",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/app/globals.css",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/app/layout.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/app/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/metric-cards.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/mood-chart.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/quick-log-dialog.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/streak-card.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/theme-provider.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/accordion.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/alert-dialog.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/alert.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/aspect-ratio.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/avatar.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/badge.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/breadcrumb.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/button-group.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/button.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/calendar.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/card.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/carousel.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/chart.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/checkbox.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/collapsible.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/command.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/context-menu.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/dialog.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/drawer.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/dropdown-menu.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/empty.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/field.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/form.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/hover-card.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/input-group.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/input-otp.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/input.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/item.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/kbd.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/label.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/menubar.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/navigation-menu.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/pagination.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/popover.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/progress.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/radio-group.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/resizable.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/scroll-area.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/select.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/separator.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/sheet.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/sidebar.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/skeleton.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/slider.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/sonner.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/spinner.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/switch.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/table.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/tabs.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/textarea.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/toast.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/toaster.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/toggle-group.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/toggle.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/tooltip.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/use-mobile.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components/ui/use-toast.ts",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/components.json",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/hooks/use-mobile.ts",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/hooks/use-toast.ts",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/lib/utils.ts",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/next-env.d.ts",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/next.config.mjs",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/package.json",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/pnpm-lock.yaml.bak",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/postcss.config.mjs",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/apple-icon.png",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/icon-dark-32x32.png",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/icon-light-32x32.png",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/icon.svg",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/placeholder-logo.png",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/placeholder-logo.svg",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/placeholder-user.jpg",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/placeholder.jpg",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/public/placeholder.svg",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/styles/globals.css",
+          "type": "added"
+        },
+        {
+          "file": "components/recovery-dashboard/tsconfig.json",
+          "type": "added"
+        },
+        {
+          "file": "lib/constants.ts",
+          "type": "updated"
+        },
+        {
+          "file": "lib/firebase/client.ts",
+          "type": "updated"
+        },
+        {
+          "file": "lib/services/recovery-service.ts",
+          "type": "updated"
+        },
+        {
+          "file": "hooks/use-auth.ts",
+          "type": "updated"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-06-06T17:16:27.817Z",
+      "summary": "Detected 22 change(s): updated app/api/ai/adapt-plan/route.ts, updated app/api/ai/chat/route.ts, updated app/api/ai/generate-plan/route.ts, added app/api/brain/route.ts, updated app/globals.css, updated app/page.tsx, updated components/app/dashboard-widgets.tsx, updated components/auth/auth-card.tsx",
+      "changes": [
+        {
+          "file": "app/api/ai/adapt-plan/route.ts",
+          "type": "updated"
+        },
+        {
+          "file": "app/api/ai/chat/route.ts",
+          "type": "updated"
+        },
+        {
+          "file": "app/api/ai/generate-plan/route.ts",
+          "type": "updated"
+        },
+        {
+          "file": "app/api/brain/route.ts",
+          "type": "added"
+        },
+        {
+          "file": "app/globals.css",
+          "type": "updated"
+        },
+        {
+          "file": "app/page.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/app/dashboard-widgets.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/auth/auth-card.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/brain/brain-view.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/chat/chat-view.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/marketing/hero.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/onboarding/onboarding-flow.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/theme-toggle.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/ui/button.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/ui/card.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/ui/input.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "components/ui/textarea.tsx",
+          "type": "updated"
+        },
+        {
+          "file": "lib/constants.ts",
+          "type": "updated"
+        },
+        {
+          "file": "lib/recovery-engine.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/schemas.ts",
+          "type": "updated"
+        },
+        {
+          "file": "lib/security/rate-limit.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/services/recovery-service.ts",
+          "type": "added"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-05-11T11:47:56.669Z",
+      "summary": "Brain refresh with no code changes detected.",
+      "changes": []
+    },
+    {
+      "timestamp": "2026-05-11T11:47:17.868Z",
+      "summary": "Detected 80 change(s): added app/(auth)/forgot-password/page.tsx, added app/(auth)/login/page.tsx, added app/(auth)/signup/page.tsx, added app/(protected)/analytics/page.tsx, added app/(protected)/brain/page.tsx, added app/(protected)/chat/page.tsx, added app/(protected)/dashboard/page.tsx, added app/(protected)/notifications/page.tsx",
+      "changes": [
+        {
+          "file": "app/(auth)/forgot-password/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(auth)/login/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(auth)/signup/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/analytics/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/brain/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/chat/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/dashboard/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/notifications/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/onboarding/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/plan/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/settings/data/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/(protected)/settings/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/about/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/api/ai/adapt-plan/route.ts",
+          "type": "added"
+        },
+        {
+          "file": "app/api/ai/chat/route.ts",
+          "type": "added"
+        },
+        {
+          "file": "app/api/ai/generate-plan/route.ts",
+          "type": "added"
+        },
+        {
+          "file": "app/contact/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/emergency/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/error.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/globals.css",
+          "type": "added"
+        },
+        {
+          "file": "app/layout.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/loading.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/manifest.ts",
+          "type": "added"
+        },
+        {
+          "file": "app/not-found.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/privacy/page.tsx",
+          "type": "added"
+        },
+        {
+          "file": "app/robots.ts",
+          "type": "added"
+        },
+        {
+          "file": "app/sitemap.ts",
+          "type": "added"
+        },
+        {
+          "file": "components/analytics/analytics-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/app/app-shell.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/app/dashboard-widgets.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/auth/auth-card.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/auth/password-reset-card.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/brain/brain-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/chat/chat-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/marketing/faq.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/marketing/feature-grid.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/marketing/hero.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/marketing/site-footer.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/marketing/site-nav.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/marketing/testimonials.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/onboarding/onboarding-flow.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/plan/recovery-plan-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/providers/app-providers.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/settings/data-controls-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/settings/notifications-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/settings/settings-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/support/about-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/support/contact-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/support/emergency-support-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/support/privacy-view.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/theme-toggle.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/ui/button.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/ui/card.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/ui/input.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/ui/skeleton.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/ui/switch.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/ui/textarea.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/ui/toaster.tsx",
+          "type": "added"
+        },
+        {
+          "file": "components/ui/voice-input-button.tsx",
+          "type": "added"
+        },
+        {
+          "file": "lib/ai/openai.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/ai/prompts.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/brain.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/constants.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/demo-data.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/firebase/admin.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/firebase/client.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/firestore-collections.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/schemas.ts",
+          "type": "added"
+        },
+        {
+          "file": "lib/utils.ts",
+          "type": "added"
+        },
+        {
+          "file": "hooks/use-auth.ts",
+          "type": "added"
+        },
+        {
+          "file": "hooks/use-mounted.ts",
+          "type": "added"
+        },
+        {
+          "file": "hooks/use-pwa.ts",
+          "type": "added"
+        },
+        {
+          "file": "hooks/use-voice-input.ts",
+          "type": "added"
+        },
+        {
+          "file": "functions/package.json",
+          "type": "added"
+        },
+        {
+          "file": "functions/src/index.ts",
+          "type": "added"
+        },
+        {
+          "file": "functions/tsconfig.json",
+          "type": "added"
+        },
+        {
+          "file": "public/icon-192.svg",
+          "type": "added"
+        },
+        {
+          "file": "public/icon-512.svg",
+          "type": "added"
+        },
+        {
+          "file": "public/sw.js",
+          "type": "added"
+        }
+      ]
+    }
+  ],
+  "snapshots": {
+    "lastUpdated": "2026-06-10T12:58:59.272Z",
+    "fileHashes": {
+      "app/(auth)/forgot-password/page.tsx": "3f1980c3dc2431cce61da7cfc3cbe8bdea845304",
+      "app/(auth)/login/page.tsx": "49cc10192dd5fa7c1b3e84954e36699c5905d884",
+      "app/(auth)/signup/page.tsx": "39284638ab77ef879bea8e76bb91a71438472ca4",
+      "app/(protected)/analytics/page.tsx": "7f5caec0f75791bd11978b99516b866d61e73796",
+      "app/(protected)/brain/page.tsx": "557fe67b85cafcc34dfab8e8b1eb490ed569e9e4",
+      "app/(protected)/chat/page.tsx": "aaca59b18b167d21689e762105a240446193d18f",
+      "app/(protected)/dashboard/page.tsx": "cfb64b9741059b64a54f821f8b76c6ecffbaa624",
+      "app/(protected)/notifications/page.tsx": "0c3529fc467bd563cc793f3b00b14c1a531aec1c",
+      "app/(protected)/onboarding/page.tsx": "912bcd80704a55b93ef6a3b24fe2b473d70c62e6",
+      "app/(protected)/plan/page.tsx": "d135d44f0b069c5a9c7c9d77e688bf35c91d64c8",
+      "app/(protected)/settings/data/page.tsx": "3d60c4f73c1b9d8b22557fd15d4ae607dc279704",
+      "app/(protected)/settings/page.tsx": "b25c76fed6288683a2682703acfeef8d6c18bac7",
+      "app/about/page.tsx": "16df058e7a9ddf1ab08bcd387aa0a6915bb3f475",
+      "app/api/ai/adapt-plan/route.ts": "364d131a6673834a7409557e513bb415ae5f81fb",
+      "app/api/ai/chat/route.ts": "aa5f1676dcdab250f2d1d1b0f775438279c245ec",
+      "app/api/ai/generate-plan/route.ts": "757ef2fa23cfaf142b9ea2e5660b29ee4c7db88f",
+      "app/api/brain/route.ts": "cc659b12cbfb402254252f2e7420c365781d0d7a",
+      "app/contact/page.tsx": "6016fa85fd422572588bd58f8461b60a1cc29ca1",
+      "app/emergency/page.tsx": "acbb768af013c7d232d912bce5ff50fa13eaca9c",
+      "app/error.tsx": "d08cec7066d433b4820583866d17b0afcaeb66ae",
+      "app/globals.css": "192ec079db06e68c7c82409858e3f1fb94f5597e",
+      "app/layout.tsx": "0b9418b220ce7b1083af20bfabe686c2a08cf6f3",
+      "app/loading.tsx": "5695a1b22fb1679d4ef9d90dfbf24ba5a66ae1bc",
+      "app/manifest.ts": "154cd6a3e604cfe4b2caa2db8e44eb6d7646cd8d",
+      "app/not-found.tsx": "1eb8822096619e7f2aa7dde5a23987d2b9996747",
+      "app/page.tsx": "18fa1ff0c8940e075adb7a484f69b05930b0a799",
+      "app/privacy/page.tsx": "180f439d7331b5b90dcccd35697ca6033b310121",
+      "app/robots.ts": "d58609b0d6cdc545cbc25e477b948bb10d92962e",
+      "app/sitemap.ts": "a61e7d01b9dc6e6b5fe330444d7e62bf7843aaff",
+      "components/analytics/analytics-view.tsx": "472f01754261f03d292e632202db9599f4d3c630",
+      "components/app/app-shell.tsx": "d3497226e825685bb25d25dd62a21303676b38ac",
+      "components/app/dashboard-widgets.tsx": "0a60147fb594c289cf681d0e44e4ffd808390429",
+      "components/auth/auth-card.tsx": "06486c6009e14cfdb98eb94e24b28632b930d842",
+      "components/auth/password-reset-card.tsx": "aaf3a3252afc68582f7fee07313c79d44fac0e89",
+      "components/brain/brain-view.tsx": "ac231eb09d8395f0802bed637fa632bd25e74d48",
+      "components/chat/chat-view.tsx": "e84439b82561e7f7c962582ed45a8dc885100b47",
+      "components/marketing/faq.tsx": "407d319328179b0fadc5d492e61d061597bad7dc",
+      "components/marketing/feature-grid.tsx": "89ee3dd902ebed159e5f6039149356d59c522d7d",
+      "components/marketing/hero.tsx": "95585f890baa592521ce0aa679c7c6fea8675fc2",
+      "components/marketing/site-footer.tsx": "8b1f2f39764829640097f702c41731a923f85d1e",
+      "components/marketing/site-nav.tsx": "1f8385ccc1b99bac88345de6f8b845eee87287e3",
+      "components/marketing/testimonials.tsx": "d93b8ee03489774c5f7c3915b48d5d5efa3ace7c",
+      "components/onboarding/onboarding-flow.tsx": "e691f4c752da05baa78dbc8efcda5db94c200a5c",
+      "components/plan/recovery-plan-view.tsx": "98a73e35cf379dec0e94753728e58dfe46149264",
+      "components/providers/app-providers.tsx": "9d696cf5d6e6df1ad11bb200629396b478267c2c",
+      "components/recovery-dashboard/.gitignore": "8f14dc352a0060ef065df80a99a32d0c7052b0b5",
+      "components/recovery-dashboard/app/globals.css": "8d8ace00c467c24812ac57ef3f8758caaa8944cc",
+      "components/recovery-dashboard/app/layout.tsx": "5f9c2cf0be4c8d96087d5e694190cd02fef9f5a9",
+      "components/recovery-dashboard/app/page.tsx": "aaeb1a0e0b2aa97c1074d170294a30e836102e1a",
+      "components/recovery-dashboard/components/metric-cards.tsx": "08a06e6007d41e408816a870dfbf20ce8d148959",
+      "components/recovery-dashboard/components/mood-chart.tsx": "dda30db81b940282a3a41701635615377f663448",
+      "components/recovery-dashboard/components/quick-log-dialog.tsx": "2d2243d20bf08b27c698630ee5f7b789a62740fb",
+      "components/recovery-dashboard/components/streak-card.tsx": "8fa7934c95c52ac6f7a64ddd2e0275cbba040628",
+      "components/recovery-dashboard/components/theme-provider.tsx": "c819ed840aee452099ca8be17002f283eea02384",
+      "components/recovery-dashboard/components/ui/accordion.tsx": "7e837af0248d1299deb284f1e8c44ed61cc97371",
+      "components/recovery-dashboard/components/ui/alert-dialog.tsx": "992f5cd004f198f88d62eacfa555fed996f7c2f7",
+      "components/recovery-dashboard/components/ui/alert.tsx": "e427ad7ec692b549770ac5b7c3e8d04009e0a981",
+      "components/recovery-dashboard/components/ui/aspect-ratio.tsx": "9380d41ae0aca0c3ea1f344418b1d03c4a2faee1",
+      "components/recovery-dashboard/components/ui/avatar.tsx": "ab569b2cc40948c7e752b8db305a106a28acf654",
+      "components/recovery-dashboard/components/ui/badge.tsx": "80aea2d96f5294c357e7b3f0d0ceea043091e3bd",
+      "components/recovery-dashboard/components/ui/breadcrumb.tsx": "807492a577818cd21a8923995a9ed3ce86d4a59b",
+      "components/recovery-dashboard/components/ui/button-group.tsx": "e423ecd2160a7b5908d7530740e451d0d189c67e",
+      "components/recovery-dashboard/components/ui/button.tsx": "76a1bfb59258128bfbca8520484b752609732987",
+      "components/recovery-dashboard/components/ui/calendar.tsx": "6170acbe3507112d2073ee0d1109ffc0a25d5dc1",
+      "components/recovery-dashboard/components/ui/card.tsx": "21b429a54a28a75035b60280eb5687fdc31ed04c",
+      "components/recovery-dashboard/components/ui/carousel.tsx": "7c03daf31457e43b454616e83b0d6dd06996009e",
+      "components/recovery-dashboard/components/ui/chart.tsx": "2a7596f09dcf26caf68dbb4a17808b98de5333cb",
+      "components/recovery-dashboard/components/ui/checkbox.tsx": "5f2634c0f9cd7edef387d151d3df3eafb67d0567",
+      "components/recovery-dashboard/components/ui/collapsible.tsx": "367e5e53514824ff77718c7f5bc7d8ecfa9d7732",
+      "components/recovery-dashboard/components/ui/command.tsx": "ae1f80b6a203641d6d4b45ef691962a62234980b",
+      "components/recovery-dashboard/components/ui/context-menu.tsx": "3134344a332ddec85413db6ffd0dea7aa60f0343",
+      "components/recovery-dashboard/components/ui/dialog.tsx": "223d139e44d84553625d9a9be156921bd1038551",
+      "components/recovery-dashboard/components/ui/drawer.tsx": "ea843ef496f221e459ac15a14ca88210cf23d59d",
+      "components/recovery-dashboard/components/ui/dropdown-menu.tsx": "36fcea8537e80f7fba5a425a20d55e1a4b1e5e39",
+      "components/recovery-dashboard/components/ui/empty.tsx": "984af13f1d4ad39242b378f4cb37b9fdf5e7d6d5",
+      "components/recovery-dashboard/components/ui/field.tsx": "c711b7f011cbb4e1505947c96fb37d80dd5624cc",
+      "components/recovery-dashboard/components/ui/form.tsx": "a6e5aff2e24289456759ff2e92e5455c5d642d19",
+      "components/recovery-dashboard/components/ui/hover-card.tsx": "21f84881c09e7c7b9b57e388e53af1a580b0b5d3",
+      "components/recovery-dashboard/components/ui/input-group.tsx": "bd0678ad9d1179163af3207791ef2ebf1b975e1c",
+      "components/recovery-dashboard/components/ui/input-otp.tsx": "aa8d7bdcedfd276720dc95dbde441d19ea150555",
+      "components/recovery-dashboard/components/ui/input.tsx": "044e31817fa62c5b181c286492523f4855ce69e5",
+      "components/recovery-dashboard/components/ui/item.tsx": "2aa5ea4d9a518c3bf9dbd22c80fa0a88312de1dc",
+      "components/recovery-dashboard/components/ui/kbd.tsx": "599acb50ccb26632be1746195562f47c8ac766d2",
+      "components/recovery-dashboard/components/ui/label.tsx": "b3e15e9b6496ace6492dcd2578c9fa9b180d510f",
+      "components/recovery-dashboard/components/ui/menubar.tsx": "4ef9f688fb433ac01c546d274de7d878582377e1",
+      "components/recovery-dashboard/components/ui/navigation-menu.tsx": "a54f5ee81c71f63565124a9f930f5703213ca78b",
+      "components/recovery-dashboard/components/ui/pagination.tsx": "f4b52374c02f6ebe68281c95fe8b43f5e325102e",
+      "components/recovery-dashboard/components/ui/popover.tsx": "1f6671e60ea4f345ef022da2da2b3eaca0510ef0",
+      "components/recovery-dashboard/components/ui/progress.tsx": "cb016ffb8787e93298feb247a38b77753f6a900f",
+      "components/recovery-dashboard/components/ui/radio-group.tsx": "e48d88fc4e3d601b218851d2ddb84849cd81527b",
+      "components/recovery-dashboard/components/ui/resizable.tsx": "8c3ebfcb5184c34469849a30ffa1309e2a075044",
+      "components/recovery-dashboard/components/ui/scroll-area.tsx": "b60d997287493e5f382fcd29c5e9e34cd39a481a",
+      "components/recovery-dashboard/components/ui/select.tsx": "0a70a38796c654c019b1d114fd0196aeb510c5fd",
+      "components/recovery-dashboard/components/ui/separator.tsx": "a16114d901cee157f20ea774c4b8506b90f1fda1",
+      "components/recovery-dashboard/components/ui/sheet.tsx": "995da271d65f0476626a1e4f4e9e431a8b189f01",
+      "components/recovery-dashboard/components/ui/sidebar.tsx": "9776ac65f84758adc2314eecce9a4615755a8192",
+      "components/recovery-dashboard/components/ui/skeleton.tsx": "e1cf7620b1589ab1697e0326c399f4a1092e5c0c",
+      "components/recovery-dashboard/components/ui/slider.tsx": "101b6a53fb108dc7002c1727181f3073c24358f7",
+      "components/recovery-dashboard/components/ui/sonner.tsx": "dc986e359b323334b79399cf47376919a095f144",
+      "components/recovery-dashboard/components/ui/spinner.tsx": "f384fa145dea1872c1b8a1d2d3bec94bc8e192d1",
+      "components/recovery-dashboard/components/ui/switch.tsx": "e85d87da6e93eb31aedbc1e2ebd57e390e553c42",
+      "components/recovery-dashboard/components/ui/table.tsx": "619d9889982048c0e413a8ca168c39201645db8a",
+      "components/recovery-dashboard/components/ui/tabs.tsx": "66b6d88931cb4f90ac37fbab784e387cb93bee1a",
+      "components/recovery-dashboard/components/ui/textarea.tsx": "28836fd88cf930f4db8ff571cbc040c2d57f974b",
+      "components/recovery-dashboard/components/ui/toast.tsx": "c57e30f8f1210e314d00c555558fbca7a2d1ff70",
+      "components/recovery-dashboard/components/ui/toaster.tsx": "2baaef7a7c34245a3d2e081a46b2b9062a66e12d",
+      "components/recovery-dashboard/components/ui/toggle-group.tsx": "b04dd7458bcf4b8246ed72ab78af1a85bcf84f5b",
+      "components/recovery-dashboard/components/ui/toggle.tsx": "fa95a080a4d80984e3270ecae4b6310b4b619c94",
+      "components/recovery-dashboard/components/ui/tooltip.tsx": "58836aa600832480746871358dbcd956221e9e50",
+      "components/recovery-dashboard/components/ui/use-mobile.tsx": "87f5047c638a1643cf2d0d1d0ba9ee889aeb16b5",
+      "components/recovery-dashboard/components/ui/use-toast.ts": "01f3504e99808e840b8c051d8ea46e47ca0b0a88",
+      "components/recovery-dashboard/components.json": "820c9d31c6c238f32dedbb469f3c867172907e5c",
+      "components/recovery-dashboard/hooks/use-mobile.ts": "87f5047c638a1643cf2d0d1d0ba9ee889aeb16b5",
+      "components/recovery-dashboard/hooks/use-toast.ts": "01f3504e99808e840b8c051d8ea46e47ca0b0a88",
+      "components/recovery-dashboard/lib/utils.ts": "6ed53d5424edcf4412ed2f5a33953fb00d1b34f6",
+      "components/recovery-dashboard/next-env.d.ts": "d0edc62da2f216ad272c8e8ed9d04f5267bd85a2",
+      "components/recovery-dashboard/next.config.mjs": "bab27e6a2a493ea892c6d5696bb4f8eb1a1b8aaf",
+      "components/recovery-dashboard/package.json": "857c0fa2d321138df5c0e59571593f446ae721b3",
+      "components/recovery-dashboard/pnpm-lock.yaml.bak": "50c420d455f8e9a08d3a2a3c17ebfdb98ea134f0",
+      "components/recovery-dashboard/postcss.config.mjs": "8bc8c94648c8732e1890d7d4c14370a82b8d98d9",
+      "components/recovery-dashboard/public/apple-icon.png": "a3de77271bc86af0e34ad7ef5bc25117bbd62e4e",
+      "components/recovery-dashboard/public/icon-dark-32x32.png": "1237bb99fe4862750ecef59a8591f3559824c702",
+      "components/recovery-dashboard/public/icon-light-32x32.png": "d4b0b2cc32d57bc492aec66f1bd792d6b853bc7c",
+      "components/recovery-dashboard/public/icon.svg": "f4cfbb254e2be95fca3a92fe2cf8fe76ffeda7d1",
+      "components/recovery-dashboard/public/placeholder-logo.png": "a52db72ac78aeb05a6307a9a4fe22b1f9ecc8542",
+      "components/recovery-dashboard/public/placeholder-logo.svg": "56ff08036c608c464088dd9d12bc410a5cefc403",
+      "components/recovery-dashboard/public/placeholder-user.jpg": "0b7734b7f0643dc1a6a0a40c1551c13faa3ee9f4",
+      "components/recovery-dashboard/public/placeholder.jpg": "20a4b925f6d5e11a130430dcff0b96aa0476421c",
+      "components/recovery-dashboard/public/placeholder.svg": "ddc7d9ff1d2e3615f892ead918090e044e0afc6d",
+      "components/recovery-dashboard/styles/globals.css": "f72f89f2a23c53f5bc4cb627155405f110b60bfb",
+      "components/recovery-dashboard/tsconfig.json": "0203a54b121b3ccdda5186e9402ab8828c647cee",
+      "components/settings/data-controls-view.tsx": "3af513d42f21784990932729b3a244c3d72a8d3c",
+      "components/settings/notifications-view.tsx": "1f9bef7fa93a21b2d8252077c364c72c0bde344b",
+      "components/settings/settings-view.tsx": "41cef406cd1ba6726d001321c364924a31c79a75",
+      "components/support/about-view.tsx": "c9aa6a664167506fe9420fa36910253ffd89cfa0",
+      "components/support/contact-view.tsx": "786cd4c335d52c2abe7e307300f2689906b240d3",
+      "components/support/emergency-support-view.tsx": "3e46de1a45af1f12571effc0eab491f21d82bd5c",
+      "components/support/privacy-view.tsx": "a4f8611ab2bc6bddbefed0d0f6506437b530dc03",
+      "components/theme-toggle.tsx": "9c5d449335ca0c122acf3af89bb1eedf11f280c3",
+      "components/ui/button.tsx": "5c46d3c17340592f160a43126e9ad90e2379601b",
+      "components/ui/card.tsx": "fddf3d7f42eb45a79dead1311a55aab9b6cd4cc0",
+      "components/ui/input.tsx": "2656652b91240f9a2657af69ee259e8284eaa7da",
+      "components/ui/skeleton.tsx": "5e97d8fda8aad3d6983f0194ef5d884a77845723",
+      "components/ui/switch.tsx": "f1b0ab92e937c4409ab76d8f734769b4764044f1",
+      "components/ui/textarea.tsx": "7b6f584cc1056a9e48c23c396dd4a31315b94352",
+      "components/ui/toaster.tsx": "0060f49b522349afd47fe78f1b40bb5e1afdd0c7",
+      "components/ui/voice-input-button.tsx": "e85e52f4fcf0b09bcf9ea8dd30323a7a2a415a4f",
+      "lib/ai/openai.ts": "1bf9f3b22383bbf9d5666b8e9a3ff5ea0a8b3965",
+      "lib/ai/prompts.ts": "6a0db9cc0b842cfd18f5753882d4b5735cf667b9",
+      "lib/brain.ts": "6eef480462cf0eb11235836e2debe9f9fb8223bb",
+      "lib/constants.ts": "9af372f574385f1750089a7d133fc1b27a12acc6",
+      "lib/demo-data.ts": "dd6028a8a1d1b4309e6fe2b9301b96e05dbf4ef0",
+      "lib/firebase/admin.ts": "3daef08dd6782bfb380887778bc456cd648a62d1",
+      "lib/firebase/client.ts": "e094eb364f3a8b5e71fc21aaa60727e54879c55d",
+      "lib/firestore-collections.ts": "fd20fb5b65df2c2b5b2d9f868cf2ff9ccf8c548d",
+      "lib/recovery-engine.ts": "87e03d28d4c69da836f70e3674cc20db17f68249",
+      "lib/schemas.ts": "1ed1a50fae9a8061ae8f1372ed9418e8e617cb26",
+      "lib/security/rate-limit.ts": "874c919f0d4e3441f8fde3910a5afd46861f0597",
+      "lib/services/recovery-service.ts": "48d3fbb9b1d2ed7f5e7d1decbb7cfde7f48bd565",
+      "lib/utils.ts": "095137e61af8c55b61e8870cf7e9646da7bea3a8",
+      "hooks/use-auth.ts": "a010f0d879b0b0fd20c49c64429abcd3168ca271",
+      "hooks/use-mounted.ts": "d3a21ea27b2a1375601457601d29b6bdaf6a2f13",
+      "hooks/use-pwa.ts": "9f6bd1044938332775531ad7d5fe6d72a67d24b5",
+      "hooks/use-voice-input.ts": "49f44cd5dd8090c0019918e6ae3fdd0c0f718ea2",
+      "functions/package.json": "e63dec34c605b91e2c78745612bf3cfe8474ee33",
+      "functions/src/index.ts": "72b9c388b517a99023769ce171fdee6dca6e00f9",
+      "functions/tsconfig.json": "42019f4fd4e2aff400b9f4f6cc342bb36b38bf19",
+      "public/icon-192.svg": "2402dfa30b89fd1824dccb71441f1e5ed99da88e",
+      "public/icon-512.svg": "5c2e13ea0e6038659d8c63773fdfff52e8197135",
+      "public/sw.js": "eabf9edfce76ed64a5f9e747648eba0039b1d2a2"
+    }
+  }
+}

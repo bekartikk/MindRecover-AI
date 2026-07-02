@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Adaptive addiction recovery planning with intake, safety guidance, daily routines, and plan refinement.">
+  <title>Recovery Routine Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient--left" aria-hidden="true"></div>
+  <div class="ambient ambient--right" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__content">
+      <div class="hero__copy">
+        <p class="eyebrow">Adaptive Recovery Planning Platform</p>
+        <h1>Recovery planning that adjusts when real life fights back.</h1>
+        <p class="hero__lede">
+          Recovery Routine Studio helps a person describe an addiction, measure risk,
+          generate a step-by-step daily system, and refine the routine week after week.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#planner">Build Recovery Plan</a>
+          <button class="button button--ghost" id="load-demo-hero" type="button">Load Demo Case</button>
+        </div>
+        <div class="hero__metrics">
+          <article class="hero-metric">
+            <span class="hero-metric__label">Recovery mode</span>
+            <strong class="hero-metric__value" id="hero-mode">Stabilize and protect</strong>
+          </article>
+          <article class="hero-metric">
+            <span class="hero-metric__label">Primary focus</span>
+            <strong class="hero-metric__value" id="hero-focus">Craving control</strong>
+          </article>
+          <article class="hero-metric">
+            <span class="hero-metric__label">Next action</span>
+            <strong class="hero-metric__value" id="hero-action">Remove easy access</strong>
+          </article>
+        </div>
+      </div>
+
+      <aside class="panel hero-panel">
+        <div class="hero-panel__header">
+          <div>
+            <p class="eyebrow">Closed-loop workflow</p>
+            <h2>From intake to updated plan</h2>
+          </div>
+          <span class="pill" id="generated-at">Ready now</span>
+        </div>
+        <ol class="workflow-list">
+          <li>Capture addiction type, severity, triggers, history, and warning signs.</li>
+          <li>Assess risk level and decide whether medical support should be highlighted.</li>
+          <li>Generate a week, month, or year recovery routine with daily steps.</li>
+          <li>Suggest exercise, sleep, food, support, and treatment follow-up options.</li>
+          <li>Refine the plan after setbacks and update the next block of routine automatically.</li>
+        </ol>
+        <p class="hero-panel__note" id="hero-note">
+          This prototype gives planning support, not diagnosis. High-risk withdrawal and self-harm need urgent human help.
+        </p>
+      </aside>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel panel--form" id="planner">
+      <div class="panel__header">
+        <div>
+          <p class="eyebrow">Intake layer</p>
+          <h2>Build a recovery operating system</h2>
+          <p class="panel__subcopy">
+            Enter the addiction details once, then refine the plan as cravings, energy, sleep, or support change.
+          </p>
+        </div>
+        <div class="panel__actions">
+          <button class="button button--secondary" id="load-demo-form" type="button">Demo Data</button>
+          <button class="button button--ghost" id="export-plan" type="button">Export JSON</button>
+        </div>
+      </div>
+
+      <form class="planner-form" id="planner-form">
+        <fieldset class="input-group">
+          <legend>Addiction profile</legend>
+          <div class="form-grid">
+            <label class="field">
+              <span>Name</span>
+              <input id="name" name="name" type="text" placeholder="Optional name">
+            </label>
+
+            <label class="field">
+              <span>Addiction type</span>
+              <select id="addiction-type" name="addictionType">
+                <option value="alcohol">Alcohol</option>
+                <option value="smoking">Smoking or nicotine</option>
+                <option value="opioids">Opioids or painkillers</option>
+                <option value="gaming">Gaming</option>
+                <option value="social-media">Social media or phone</option>
+                <option value="pornography">Pornography</option>
+                <option value="gambling">Gambling</option>
+                <option value="food">Sugar or binge eating</option>
+                <option value="custom">Custom addiction</option>
+              </select>
+            </label>
+
+            <label class="field field--wide">
+              <span>Custom addiction label</span>
+              <input id="custom-addiction" name="customAddiction" type="text" placeholder="Only fill this if you selected custom">
+            </label>
+
+            <label class="field">
+              <span>Plan duration</span>
+              <select id="timeline" name="timeline">
+                <option value="week">1 week</option>
+                <option value="month">1 month</option>
+                <option value="year">1 year</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Severity</span>
+              <select id="severity" name="severity">
+                <option value="mild">Mild</option>
+                <option value="moderate">Moderate</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Current use frequency</span>
+              <select id="frequency" name="frequency">
+                <option value="many-times-daily">Many times daily</option>
+                <option value="daily">Daily</option>
+                <option value="several-times-weekly">Several times weekly</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Quit goal</span>
+              <select id="quit-goal" name="quitGoal">
+                <option value="reduce">Reduce gradually</option>
+                <option value="quit">Quit completely</option>
+                <option value="stabilize">Stabilize first, then quit</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="input-group">
+          <legend>Time, body, and pressure</legend>
+          <div class="form-grid">
+            <label class="field">
+              <span>Wake time</span>
+              <input id="wake-time" name="wakeTime" type="time">
+            </label>
+
+            <label class="field">
+              <span>Sleep time</span>
+              <input id="sleep-time" name="sleepTime" type="time">
+            </label>
+
+            <label class="field">
+              <span>Free hours per day</span>
+              <input id="available-hours" name="availableHours" type="number" min="1" max="16" step="1">
+            </label>
+
+            <label class="field">
+              <span>Routine style</span>
+              <select id="routine-style" name="routineStyle">
+                <option value="morning">Morning-first</option>
+                <option value="steady">Steady through the day</option>
+                <option value="night">Night-risk management</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Current emotional state</span>
+              <select id="emotional-state" name="emotionalState">
+                <option value="curious">Ready but unsure</option>
+                <option value="steady">Steady</option>
+                <option value="overwhelmed">Overwhelmed</option>
+                <option value="burned">Burned out</option>
+                <option value="ambitious">Very motivated</option>
+                <option value="isolated">Isolated</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Sleep quality</span>
+              <select id="sleep-quality" name="sleepQuality">
+                <option value="poor">Poor</option>
+                <option value="mixed">Mixed</option>
+                <option value="good">Good</option>
+              </select>
+            </label>
+
+            <label class="field field--wide">
+              <span>Motivation <strong id="motivation-output">6</strong>/10</span>
+              <input id="motivation" name="motivation" type="range" min="1" max="10" step="1" value="6">
+            </label>
+
+            <label class="field field--wide">
+              <span>Stress load <strong id="stress-output">6</strong>/10</span>
+              <input id="stress" name="stress" type="range" min="1" max="10" step="1" value="6">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="input-group">
+          <legend>Triggers, supports, and warning signs</legend>
+          <div class="field">
+            <span>Main trigger zones</span>
+            <div class="chip-grid">
+              <label class="chip-option"><input type="checkbox" name="triggers" value="Stress"><span>Stress</span></label>
+              <label class="chip-option"><input type="checkbox" name="triggers" value="Loneliness"><span>Loneliness</span></label>
+              <label class="chip-option"><input type="checkbox" name="triggers" value="Night time"><span>Night time</span></label>
+              <label class="chip-option"><input type="checkbox" name="triggers" value="Friends"><span>Friends</span></label>
+              <label class="chip-option"><input type="checkbox" name="triggers" value="Boredom"><span>Boredom</span></label>
+              <label class="chip-option"><input type="checkbox" name="triggers" value="Pain"><span>Pain</span></label>
+              <label class="chip-option"><input type="checkbox" name="triggers" value="Money access"><span>Money access</span></label>
+              <label class="chip-option"><input type="checkbox" name="triggers" value="Phone access"><span>Phone access</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Current support system</span>
+            <div class="chip-grid">
+              <label class="chip-option"><input type="checkbox" name="supports" value="Family"><span>Family</span></label>
+              <label class="chip-option"><input type="checkbox" name="supports" value="Friend"><span>Friend</span></label>
+              <label class="chip-option"><input type="checkbox" name="supports" value="Doctor"><span>Doctor</span></label>
+              <label class="chip-option"><input type="checkbox" name="supports" value="Therapist"><span>Therapist</span></label>
+              <label class="chip-option"><input type="checkbox" name="supports" value="Support group"><span>Support group</span></label>
+              <label class="chip-option"><input type="checkbox" name="supports" value="No support yet"><span>No support yet</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Medical or safety warnings</span>
+            <div class="chip-grid">
+              <label class="chip-option chip-option--danger"><input type="checkbox" name="risks" value="withdrawal"><span>Withdrawal symptoms</span></label>
+              <label class="chip-option chip-option--danger"><input type="checkbox" name="risks" value="self-harm"><span>Self-harm thoughts</span></label>
+              <label class="chip-option chip-option--danger"><input type="checkbox" name="risks" value="pregnancy"><span>Pregnancy</span></label>
+              <label class="chip-option chip-option--danger"><input type="checkbox" name="risks" value="medical"><span>Medical condition</span></label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label class="field field--wide">
+              <span>History and failed attempts</span>
+              <textarea id="history" name="history" rows="4" placeholder="What usually causes relapse? What have you already tried?"></textarea>
+            </label>
+
+            <label class="field field--wide">
+              <span>What would a meaningful win look like in the next 30 days?</span>
+              <textarea id="thirty-day-win" name="thirtyDayWin" rows="4" placeholder="Fewer cravings, controlled sleep, no betting, less screen time, one full sober week..."></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="planner-form__footer">
+          <button class="button button--primary button--large" type="submit">Generate Recovery Plan</button>
+          <button class="button button--ghost" id="reset-app" type="button">Start Fresh</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="results">
+      <article class="panel panel--summary">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Recovery assessment</p>
+            <h2 id="overview-title">Your recovery dashboard will appear here</h2>
+          </div>
+          <span class="pill pill--accent" id="overview-intensity">Balanced</span>
+        </div>
+        <p class="overview-copy" id="overview-copy">
+          Generate a plan to see recovery mode, plan pressure, medical caution level, and immediate direction.
+        </p>
+        <div class="metric-grid" id="metric-grid"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Safety guidance</p>
+            <h2>Clinical and support flags</h2>
+          </div>
+        </div>
+        <p class="panel__subcopy" id="safety-copy">
+          Risk-aware guidance appears here after intake.
+        </p>
+        <div class="skill-clusters" id="safety-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Clinical resources</p>
+            <h2>Official support links</h2>
+          </div>
+        </div>
+        <p class="panel__subcopy">
+          These links are for safety education and treatment finding. They do not replace urgent local medical care.
+        </p>
+        <div class="skill-clusters" id="resource-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Feasibility engine</p>
+            <h2>Reality check</h2>
+          </div>
+        </div>
+        <div class="gauge-list" id="gauge-list"></div>
+      </article>
+
+      <article class="panel panel--wide">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Adaptive routine planning</p>
+            <h2>Daily flow</h2>
+          </div>
+        </div>
+        <div class="timeline" id="routine-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Recovery roadmap</p>
+            <h2>Timeline progression</h2>
+          </div>
+        </div>
+        <div class="roadmap-list" id="roadmap-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Recommendation delivery</p>
+            <h2>Next best moves</h2>
+          </div>
+        </div>
+        <div class="recommendation-grid" id="recommendation-list"></div>
+      </article>
+
+      <article class="panel panel--feedback">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Feedback and continuous improvement</p>
+            <h2>Refine the routine after difficulty</h2>
+          </div>
+          <span class="pill">Saved in browser</span>
+        </div>
+
+        <div class="feedback-insight" id="feedback-summary"></div>
+
+        <form class="feedback-form" id="feedback-form">
+          <label class="field">
+            <span>Plan completion <strong id="completion-output">70</strong>%</span>
+            <input id="completion" name="completion" type="range" min="0" max="100" step="5" value="70">
+          </label>
+
+          <label class="field">
+            <span>Mood shift</span>
+            <select id="mood-shift" name="moodShift">
+              <option value="1">Feeling better</option>
+              <option value="0">About the same</option>
+              <option value="-1">Feeling worse</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Difficulty type</span>
+            <select id="difficulty-type" name="difficultyType">
+              <option value="craving">Cravings rose</option>
+              <option value="fatigue">Low energy</option>
+              <option value="social">People or environment triggered me</option>
+              <option value="schedule">I could not follow the timing</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Adjustment style</span>
+            <select id="adjustment-style" name="adjustmentStyle">
+              <option value="easier">Make next steps easier</option>
+              <option value="stricter">Add stronger boundaries</option>
+              <option value="support">Need more support</option>
+              <option value="health">Focus more on body and sleep</option>
+            </select>
+          </label>
+
+          <label class="field field--wide">
+            <span>What changed or got in the way?</span>
+            <textarea id="check-in-note" name="checkInNote" rows="3" placeholder="Night cravings, friends invited me out, sleep got worse, I skipped meals, I kept the apps too accessible..."></textarea>
+          </label>
+
+          <button class="button button--secondary button--large" type="submit">Refine Plan</button>
+        </form>
+
+        <div class="history-block">
+          <div class="history-block__header">
+            <h3>Check-in history</h3>
+            <p>Each refinement updates the plan and keeps a lightweight recovery log.</p>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
